@@ -1,0 +1,14 @@
+node_modules/
+dist/
+target/
+.env
+.env.*
+
+# IDE and system files
+.DS_Store
+.idea/
+.vscode/
+
+# Logs
+*.log
+npm-debug.log*
