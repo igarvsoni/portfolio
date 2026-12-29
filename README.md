@@ -1,54 +1,52 @@
-# Garv Soni · Portfolio
+# From Bhopal, With Code
 
-I’m a Computer Science and AI student at IIIT Bhopal. I build Java backends and browser tools. My portfolio opens on an illustrated version of Bhopal’s Upper Lake, drawn in real time with the Canvas 2D API.
+I’m Garv Soni, a B.Tech student in Computer Science and Engineering with AI at IIIT Bhopal. I build Java backends and interactive tools for the web. My portfolio opens at sunset over Upper Lake and ends on the same shore at night.
 
-**[Visit the live portfolio](https://igarvsoni.github.io/portfolio/)** · [Projects](https://igarvsoni.github.io/portfolio/#projects) · [GitHub activity](https://igarvsoni.github.io/portfolio/#activity) · [LinkedIn](https://www.linkedin.com/in/igarvsoni/) · [Email](mailto:garvsoni.soni13071@gmail.com)
+[Published website](https://igarvsoni.github.io/portfolio/) · [GitHub](https://github.com/igarvsoni) · [LinkedIn](https://www.linkedin.com/in/igarvsoni/) · [Email](mailto:garvsoni.soni13071@gmail.com)
 
-[![Sunset over Upper Lake with the Bhopal skyline, a sailboat and its reflection](docs/upper-lake.jpg)](https://igarvsoni.github.io/portfolio/)
+![Garv Soni and an illustrated sunset over Bhopal](frontend/public/images/upper-lake.jpg)
 
-## Explore the lake
+## Explore the work
 
-- Move your pointer to shift the skyline, or tap the water to send ripples across the lake.
-- Switch to dark mode for moonlight and stars. The site remembers your theme.
-- Choose **Play music** to hear *Father Stretch My Hands Pt. 1*. Audio starts only on request and loops until paused.
-- Choose **Pause motion** to freeze the scene. The animation respects reduced-motion preferences and stops rendering when the lake is out of view.
-
-## Featured projects
-
-| Project | What to explore | Built with |
+| Project | In the portfolio | Live demo |
 | --- | --- | --- |
-| [NeuroSlice MRI](https://github.com/igarvsoni/NeuroSlice-MRI) | [Compare tumour masks](https://igarvsoni.github.io/NeuroSlice-MRI/viewer.html#compare) on a synthetic brain scan. | Python, Flask, NumPy, PyTorch, MONAI |
-| [InboxPilot](https://github.com/igarvsoni/InboxPilot) | Draft Gmail replies and turn meeting details into calendar events. | Java, Spring Boot, React, OAuth 2.0 |
-| [ASCII Camera](https://github.com/igarvsoni/ascii-camera) | [Turn webcam frames into text](https://igarvsoni.github.io/ascii-camera/) in the browser. | JavaScript, Canvas |
-| [Train Booking](https://github.com/igarvsoni/ticketBooking) | Search trains and select seats from a terminal. | Java, Gradle |
+| [InboxPilot](https://github.com/igarvsoni/InboxPilot) | Turn a sample meeting request into a draft and a simulated calendar event. | Local simulation |
+| [NeuroSlice MRI](https://github.com/igarvsoni/NeuroSlice-MRI) | Slide between two contrasts, change the slice and toggle a synthetic mask. | [Compare masks](https://igarvsoni.github.io/NeuroSlice-MRI/viewer.html#compare) |
+| [ASCII Camera](https://github.com/igarvsoni/ascii-camera) | See how character density changes a shaded sphere without camera access. | [Camera app](https://igarvsoni.github.io/ascii-camera/) |
+| [Train Booking](https://github.com/igarvsoni/ticketBooking) | Choose a free seat, confirm the selection and reset the simulation. | Local simulation |
 
-## Run locally
+Tap the lake for ripples. The moon button switches themes. Motion controls pause the landscape and scroll effects. Music is opt-in and loads only after interaction. The project activity feed requests public GitHub data and falls back to saved dates. The contribution calendar is a separate dated snapshot.
 
-Use Node.js 22 and npm. The React frontend runs independently of the Java service.
+## Run the existing checkout
+
+Use Node.js 22.12+ and npm. Run these commands from the repository root.
 
 ```sh
-git clone https://github.com/igarvsoni/portfolio.git
-cd portfolio/frontend
+cd frontend
 npm ci
 npm run dev
 ```
 
-Open [localhost:5173](http://localhost:5173). To preview a production build, run `npm run build` followed by `npm run preview` from `frontend/`.
-
-### Optional contact API
-
-The development form sends requests to `http://localhost:8080/api/contact`. With Java 17 and Maven installed, open a second terminal at the repository root and run these commands.
+Open [the development site](http://localhost:5173/). For production parity, stop the dev server or use a second terminal in `frontend`.
 
 ```sh
-cd backend
-mvn spring-boot:run
+npm run lint
+GITHUB_PAGES=true npm run build
+npx playwright install chromium
+npm test
+GITHUB_PAGES=true npm run preview
 ```
 
-Email delivery requires `SPRING_MAIL_HOST`, `SPRING_MAIL_USERNAME` and `SPRING_MAIL_PASSWORD` in the backend environment. Without mail configuration, the service logs the sender and subject locally. The public GitHub Pages build uses direct contact links. To enable the form in another deployment, set `VITE_API_BASE_URL` at build time and allow the frontend origin in the [backend configuration](backend/src/main/resources/application.properties).
+Visit [the Pages preview](http://localhost:4173/portfolio/). Playwright starts its own preview when port 4173 is free. If another preview is running, ensure it points to this build.
 
-## How it works
+## Contact service
 
-- [Lake.jsx](frontend/src/components/Lake.jsx) draws the skyline once per viewpoint and reuses thin strips of that image to animate the reflection.
-- [Sound.jsx](frontend/src/components/Sound.jsx) controls playback. The audio file is separate from the initial page load.
-- [Project data](frontend/src/data/projects.js) defines the featured repositories. The [activity feed](frontend/src/data/experience.js) checks GitHub for their latest pushes and falls back to saved commit dates if the request fails.
-- [GitHub Actions](.github/workflows/deploy-pages.yml) builds the frontend with `GITHUB_PAGES=true` on pushes to `main` and publishes `frontend/dist` under `/portfolio/`.
+Pages provides email, clipboard, LinkedIn and GitHub actions. For the optional development form, run `cd backend && mvn spring-boot:run` from the repo root with Java 17 and Maven. The API accepts JSON at `http://localhost:8080/api/contact`. A 202 response confirms acceptance only. Without mail configuration the service logs the sender and subject.
+
+Set backend environment variables `SPRING_MAIL_HOST`, `SPRING_MAIL_USERNAME` and `SPRING_MAIL_PASSWORD` privately for delivery. An external deployment needs `VITE_API_BASE_URL` at frontend build time and the frontend origin in the [backend settings](backend/src/main/resources/application.properties). Never put secrets in Vite variables.
+
+## Maintenance and deployment
+
+[Audit](docs/PORTFOLIO_AUDIT.md) · [Plan](docs/REDESIGN_PLAN.md) · [Design system](docs/DESIGN_SYSTEM.md) · [Animation guide](docs/ANIMATION_GUIDE.md) · [Content guide](docs/CONTENT_GUIDE.md) · [Performance](docs/PERFORMANCE_REPORT.md) · [Tests](docs/TEST_REPORT.md) · [Status](docs/IMPLEMENTATION_STATUS.md)
+
+The [existing workflow](.github/workflows/deploy-pages.yml) uses Node 22, installs the lockfile, builds with `GITHUB_PAGES=true` and publishes `frontend/dist`. After owner approval, review the diff, commit the intended changes and push to main. Confirm both workflow jobs, then check the published site, social image, deep links and audio. Until then, use the local preview for unpushed changes.

@@ -2,16 +2,88 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <link
+      rel="preload"
+      as="font"
+      href="/node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2"
+      crossorigin
+      type="font/woff2"
+    />
+    <title>Garv Soni · Java, AI &amp; Interactive Web Projects</title>
     <meta
       name="description"
-      content="Garv Soni, computer science student at IIIT Bhopal. Explore Java backends, MRI visualization, Gmail automation and creative browser tools."
+      content="Explore Garv Soni’s Java backends, synthetic MRI viewer and creative coding projects from IIIT Bhopal, India."
     />
-    <title>Garv Soni | Java &amp; Web Projects</title>
-    <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light' } catch {}</script>
+    <link rel="canonical" href="https://igarvsoni.github.io/portfolio/" />
+    <meta property="og:url" content="https://igarvsoni.github.io/portfolio/" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Garv Soni · Java, AI &amp; Interactive Web Projects"
+    />
+    <meta
+      property="og:description"
+      content="Explore Garv Soni’s Java backends, synthetic MRI viewer and creative coding projects from IIIT Bhopal, India."
+    />
+    <meta
+      property="og:image"
+      content="https://igarvsoni.github.io/portfolio/images/upper-lake.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="Garv Soni, illustrated sunset over Upper Lake, Bhopal"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Garv Soni · Java, AI &amp; Interactive Web Projects"
+    />
+    <meta
+      name="twitter:description"
+      content="Explore Garv Soni’s Java backends, synthetic MRI viewer and creative coding projects from IIIT Bhopal, India."
+    />
+    <meta
+      name="twitter:image"
+      content="https://igarvsoni.github.io/portfolio/images/upper-lake.jpg"
+    />
+    <link rel="icon" href="%BASE_URL%images/gs.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%BASE_URL%images/apple.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Garv Soni",
+        "url": "https://igarvsoni.github.io/portfolio/",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "IIIT Bhopal"
+        },
+        "sameAs": [
+          "https://github.com/igarvsoni",
+          "https://www.linkedin.com/in/igarvsoni/"
+        ]
+      }
+    </script>
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("theme") || "light";
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript
+      >Garv Soni · IIIT Bhopal.
+      <a href="https://github.com/igarvsoni">Explore my work on GitHub</a> or
+      <a href="mailto:garvsoni.soni13071@gmail.com">contact me</a>.</noscript
+    >
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
