@@ -2,6 +2,7 @@ export const profile = {
   name: "Garv Soni",
   email: "garvsoni.soni13071@gmail.com",
   github: "https://github.com/igarvsoni",
+  codolio: "https://codolio.com/profile/Garvvv",
   linkedin: "https://www.linkedin.com/in/igarvsoni/",
   photography:
     "https://drive.google.com/drive/folders/1bRK71oTd9dA878709d2gePIWPptWeNpo",

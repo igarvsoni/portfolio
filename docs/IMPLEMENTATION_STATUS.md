@@ -34,3 +34,5 @@ Lint, the Pages build and all nine browser tests passed. The gallery check cover
 **Next checkpoint** · Check the public gallery after deployment. Keep résumé controls hidden until an approved PDF is available.
 
 Gallery alignment follow-up · The inline view and dialog now use the active photo’s own proportions. All ten checks passed, including frame dimensions at 390 × 844, 820 × 390 and 1366 × 768. Next, confirm the public gallery after deployment.
+
+Codolio follow-up · Verified @Garvvv against the linked GitHub account. Added links to activity, contact, README and Person metadata. Lint, Pages build and eleven browser tests passed. Checked 390px and 1366px in both themes. Publication approved. Next checkpoint is live verification.

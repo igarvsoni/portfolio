@@ -2,7 +2,7 @@
 
 I’m Garv Soni, a B.Tech student in Computer Science and Engineering with AI at IIIT Bhopal. I build Java backends and interactive tools for the web. My portfolio opens at sunset over Upper Lake and ends on the same shore at night.
 
-[Published website](https://igarvsoni.github.io/portfolio/) · [Photography](https://drive.google.com/drive/folders/1bRK71oTd9dA878709d2gePIWPptWeNpo) · [GitHub](https://github.com/igarvsoni) · [LinkedIn](https://www.linkedin.com/in/igarvsoni/) · [Email](mailto:garvsoni.soni13071@gmail.com)
+[Published website](https://igarvsoni.github.io/portfolio/) · [Photography](https://drive.google.com/drive/folders/1bRK71oTd9dA878709d2gePIWPptWeNpo) · [GitHub](https://github.com/igarvsoni) · [Codolio](https://codolio.com/profile/Garvvv) · [LinkedIn](https://www.linkedin.com/in/igarvsoni/) · [Email](mailto:garvsoni.soni13071@gmail.com)
 
 ![Garv Soni and an illustrated sunset over Bhopal](frontend/public/images/upper-lake.jpg)
 

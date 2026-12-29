@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { Code2 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { profile } from "../data/personal";
 import Calendar from "./Calendar";
@@ -123,10 +124,14 @@ export default function Activity() {
           <span>{p.language || p.tags[0]}</span>↗
         </a>
       ))}
-      <a className="profile" href={profile.github}>
-        <FaGithub />
-        @igarvsoni on GitHub
-      </a>
+      <div className="profile social">
+        <a href={profile.github}>
+          <FaGithub /> @igarvsoni on GitHub
+        </a>
+        <a href={profile.codolio}>
+          <Code2 /> Problem solving on Codolio ↗
+        </a>
+      </div>
     </section>
   );
 }

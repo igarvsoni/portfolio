@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Copy, ArrowUp, Mail } from "lucide-react";
+import { Copy, ArrowUp, Mail, Code2 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { profile } from "../data/personal";
 import Lake from "./Lake";
@@ -98,6 +98,9 @@ export default function Contact({ paused, toggle }) {
             </a>
             <a href={profile.linkedin}>
               <FaLinkedin /> LinkedIn
+            </a>
+            <a href={profile.codolio}>
+              <Code2 /> Codolio
             </a>
             {profile.resume && (
               <a download href={profile.resume}>

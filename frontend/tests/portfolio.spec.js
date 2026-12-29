@@ -375,3 +375,18 @@ test("each gallery frame matches its photo on mobile and desktop", async ({
     }
   }
 });
+
+test("Codolio profile is consistent across activity, contact and metadata", async ({
+  page,
+}) => {
+  await open(page);
+  const url = "https://codolio.com/profile/Garvvv";
+  for (const id of ["#activity", "#contact"]) {
+    await visit(page, id);
+    const link = page.locator(id).getByRole("link", { name: /Codolio/ });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", url);
+  }
+  const data = await page.locator('script[type="application/ld+json"]').textContent();
+  expect(JSON.parse(data).sameAs).toContain(url);
+});
