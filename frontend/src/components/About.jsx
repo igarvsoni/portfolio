@@ -1,20 +1,25 @@
-import { profile } from "../data/personal";
+import Gallery from "./Gallery";
+import { profile, photos } from "../data/personal";
 export default function About() {
   return (
     <section id="about" className="tinted" tabIndex="-1">
       <div className="wrap section biography">
-        <figure className="print">
-          <div>
-            <img
-              src={import.meta.env.BASE_URL + "images/dusk.svg"}
-              alt="An illustration of a camera overlooking the lake at dusk"
-              width="520"
-              height="472"
-              loading="lazy"
-            />
-          </div>
-          <figcaption>Upper Lake, Bhopal · An illustrated study</figcaption>
-        </figure>
+        {photos.length ? (
+          <Gallery />
+        ) : (
+          <figure className="print">
+            <div>
+              <img
+                src={import.meta.env.BASE_URL + "images/dusk.svg"}
+                alt="An illustration of a camera overlooking the lake at dusk"
+                width="520"
+                height="472"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>Upper Lake, Bhopal · An illustrated study</figcaption>
+          </figure>
+        )}
         <div>
           <div className="heading">
             <small>02 / About me</small>
@@ -36,7 +41,9 @@ export default function About() {
             Outside the editor, I’m usually taking photographs or playing
             badminton.
             <br />
-            <a href={profile.photography}>View my photography on Google Drive ↗</a>
+            <a href={profile.photography}>
+              View my photography on Google Drive ↗
+            </a>
           </p>
           <div className="degree">
             <strong>{profile.college}</strong> · {profile.location}

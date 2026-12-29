@@ -6,7 +6,6 @@ import Projects from "./components/Projects";
 import TechStack from "./components/TechStack";
 import Experience from "./components/Experience";
 import Activity from "./components/Activity";
-import Gallery from "./components/Gallery";
 import Contact from "./components/Contact";
 import { useMotion } from "./animations/motion";
 
@@ -32,7 +31,6 @@ export default function App() {
         <TechStack />
         <Experience />
         <Activity />
-        <Gallery />
         <Contact paused={paused} toggle={() => setPaused((v) => !v)} />
       </main>
     </div>

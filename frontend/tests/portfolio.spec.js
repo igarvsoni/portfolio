@@ -40,7 +40,12 @@ test("sizes, anchors, assets, landscape and contact", async ({ page }) => {
   await visit(page, "#about");
   await expect(page.locator(".panel")).toHaveCount(4);
   await expect
-    .poll(() => page.locator(".print img").evaluate((el) => el.naturalWidth))
+    .poll(() =>
+      page
+        .locator(".photo-print img")
+        .first()
+        .evaluate((el) => el.naturalWidth),
+    )
     .toBeGreaterThan(0);
   expect(
     await page.evaluate(() =>
@@ -282,4 +287,55 @@ test("reflow at 2x and graphics in a narrow viewport", async ({ browser }) => {
   await page.locator(".mail button").click();
   await expect(page.locator(".result")).toContainText("Meeting found");
   await page.close();
+});
+
+test("photo swipe, lightbox, keyboard and wraparound", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page);
+  await visit(page, "#photography");
+  const gallery = page.locator(".photo-print");
+  const trigger = gallery.locator(".photo-view");
+  await expect(gallery.locator("img")).toHaveCount(3);
+  await expect(gallery.getByRole("status")).toContainText("Valley lights");
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true });
+  async function swipe(target) {
+    const box = await target.boundingBox();
+    for (const [type, pct] of [
+      ["touchStart", 0.8],
+      ["touchMove", 0.5],
+      ["touchMove", 0.2],
+      ["touchEnd", 0],
+    ]) {
+      await cdp.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: pct
+          ? [{ x: box.x + box.width * pct, y: box.y + box.height * 0.45 }]
+          : [],
+      });
+    }
+  }
+  await swipe(trigger);
+  await expect(gallery.getByRole("status")).toContainText(
+    "Temple by the river",
+  );
+  const dialog = page.locator(".photo-dialog");
+  await expect(dialog).not.toBeVisible();
+  await trigger.click();
+  await expect(dialog).toBeVisible();
+  await swipe(dialog.locator(".photo-view"));
+  await expect(dialog.getByRole("status")).toContainText("The last light");
+  await page.keyboard.press("ArrowRight");
+  await expect(dialog.getByRole("status")).toContainText("Valley lights");
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  await gallery.getByLabel("Previous photo").click();
+  await expect(gallery.getByRole("status")).toContainText("The last light");
+  await expect
+    .poll(() =>
+      gallery
+        .locator("img")
+        .evaluateAll((imgs) => imgs.every((i) => i.naturalWidth > 0)),
+    )
+    .toBe(true);
 });

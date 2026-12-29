@@ -19,3 +19,7 @@ Production build with GITHUB_PAGES=true and ESLint passed. Chromium ran all eigh
 - The local development site rendered after restarting Vite to clear the removed Axios dependency. Mocked form responses rejected an arbitrary HTTP 200 and accepted the backend's expected HTTP 202 payload without promising email delivery. No real email was sent. Spring Boot and SMTP were not integration tested.
 - Baseline ESLint and test scripts needed repair. Early checks found a rotated frame protruding from its column, split slider labels and accessible-name mismatches. The test harness also needed correct reduced-motion context options, a matching theme selector and explicit waits for each lazy demo. Fixed and retested. No console errors in the successful production interaction pass.
 - LinkedIn blocked automated access with HTTP 999. A human check of that destination is still useful. The hidden gallery and résumé controls await real assets. No Safari or Firefox device result is claimed.
+
+## Photography follow-up
+
+All nine tests passed in 13.7 seconds with three approved photos. The new test covers touch swipes, the enlarged view, keyboard navigation, closing and focus return. The original gallery limitation above applied to the initial redesign only.

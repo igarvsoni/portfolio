@@ -7,7 +7,7 @@ Redesign based on 2b97a84. Garv approved publication to main through the existin
 - [x] 3 · Implemented four interactive previews with split layouts, screenshots, source links and technical notes. MRI data is synthetic.
 - [x] 4–5 · Illustrated About, expected graduation 2029, personal interests, interactive toolkit and skill references.
 - [x] 6–7 · Project journal and public NeuroSlice research tooling. No unsupported employment, awards, publications or private research.
-- [x] 8–9 · Cached GitHub REST feed, historical contribution snapshot and reusable gallery. Photos are intentionally absent.
+- [x] 8–9 · Cached GitHub REST feed, historical contribution snapshot and reusable gallery. The About section now shows the three newest approved uploads.
 - [x] 10–11 · Contact, clipboard feedback, night lake, shared GSAP motion, opt-in music. Backend and audio asset unchanged.
 - [x] 12–16 · Responsive and reduced-motion behavior, accessibility corrections, dynamic imports, local fonts, social preview, icons, sitemap, maintainable data and styles.
 - [x] 17–18 · Lint, Pages build, 8 Playwright checks, screenshots, Lighthouse, regression fixes and documentation completed.
@@ -23,6 +23,12 @@ Redesign based on 2b97a84. Garv approved publication to main through the existin
 
 [Verification](TEST_REPORT.md) and [performance](PERFORMANCE_REPORT.md) detail the checks. Local QA images, reports and comparison index are beside the repository in qa/. Exact changed paths are in qa/changes.txt.
 
-Expected graduation changed from 2028 to 2029 as confirmed. Do not restore the original date range without verifying the enrollment year. No verified résumé, personal photos, professional awards or public GBM-ProgNet assets were supplied. Keep optional sections hidden until approved material exists.
+Expected graduation changed from 2028 to 2029 as confirmed. Do not restore the original date range without verifying the enrollment year. No verified résumé, professional awards or public GBM-ProgNet assets were supplied. Keep optional sections hidden until approved material exists.
 
-**Next checkpoint** · Verify the Pages deployment and review the public site after publication. Check LinkedIn manually if possible. Add a résumé or photography only when approved assets are available.
+## Photography update · 29 December 2026
+
+The About section uses three optimized WebP files from the public Photography folder, newest first by upload time. The original Drive link remains. The gallery is a snapshot. To refresh it, replace the local web copies and update data/personal.js. Keep metadata stripped and confirm permission before including new images. The original illustration remains as a fallback.
+
+Lint, the Pages build and all nine browser tests passed. The gallery check covers a touch swipe, dialog swipe, arrow keys, Escape, focus restoration and wraparound. Reviewed at 390 and 1366 pixels.
+
+**Next checkpoint** · Check the public gallery after deployment. Keep résumé controls hidden until an approved PDF is available.

@@ -15,7 +15,7 @@ export function installScroll() {
     });
   };
   gsap.utils
-    .toArray(".heading,.work,.milestone,.gallery-item,#contact .lake")
+    .toArray(".heading,.work,.milestone,.photo-book,#contact .lake")
     .forEach((el) => reveal(el));
   gsap.utils.toArray(".skill-group").forEach((group) => {
     gsap.from(group.querySelectorAll("button"), {
@@ -36,20 +36,21 @@ export function installScroll() {
       scrub: true,
     },
   });
-  gsap.fromTo(
-    ".print img",
-    { yPercent: -4 },
-    {
-      yPercent: 4,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".print",
-        start: "top bottom",
-        end: "bottom top",
-        scrub: true,
+  if (document.querySelector(".print img"))
+    gsap.fromTo(
+      ".print img",
+      { yPercent: -4 },
+      {
+        yPercent: 4,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".print",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+        },
       },
-    },
-  );
+    );
   gsap.from(".calendar svg", {
     opacity: 0,
     y: 6,

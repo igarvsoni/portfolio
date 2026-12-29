@@ -3,7 +3,8 @@ export const profile = {
   email: "garvsoni.soni13071@gmail.com",
   github: "https://github.com/igarvsoni",
   linkedin: "https://www.linkedin.com/in/igarvsoni/",
-  photography: "https://drive.google.com/file/d/1meyaUbgPKdbc9DuGYFEE9SXmDUApQUl3/view?usp=sharing",
+  photography:
+    "https://drive.google.com/file/d/1meyaUbgPKdbc9DuGYFEE9SXmDUApQUl3/view?usp=sharing",
   degree: "B.Tech in Computer Science and Engineering with AI",
   college: "IIIT Bhopal",
   graduation: 2029,
@@ -11,7 +12,30 @@ export const profile = {
   resume: null,
   music: true,
 };
-export const photos = [];
+const dir = import.meta.env.BASE_URL + "photos/";
+export const photos = [
+  {
+    src: dir + "valley.webp",
+    alt: "Clouds over a mountain valley with a line of lights along the hillside at night",
+    caption: "Valley lights",
+    width: 1200,
+    height: 1600,
+  },
+  {
+    src: dir + "temple.webp",
+    alt: "A colourful temple beside a rushing river below misty green mountains",
+    caption: "Temple by the river",
+    width: 900,
+    height: 1600,
+  },
+  {
+    src: dir + "sunset.webp",
+    alt: "An orange sunset reflected in still water beside a parked car",
+    caption: "The last light",
+    width: 1600,
+    height: 900,
+  },
+];
 export const sections = {
   projects: "Projects",
   about: "About",

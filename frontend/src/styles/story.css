@@ -171,21 +171,106 @@ figcaption {
 .profile {
   margin-top: 22px;
 }
-.gallery {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 16px;
+.photo-book {
+  min-width: 0;
+  width: 100%;
+  max-width: 455px;
+  justify-self: center;
 }
-.gallery-item {
-  flex-direction: column;
+.photo-print {
+  padding: 12px 12px 0;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
 }
-.gallery img,
-dialog img {
+.photo-view {
+  position: relative;
   display: block;
   width: 100%;
-  height: auto;
-  max-height: 70svh;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  background: #161219;
+}
+.photo-print .photo-view {
+  aspect-ratio: 4/5;
+  cursor: zoom-in;
+}
+.photo-view svg {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  box-sizing: content-box;
+  padding: 10px;
+  border-radius: 50%;
+  background: #180e20b8;
+  color: white;
+}
+.film {
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+.film img {
+  width: 100%;
+  height: 100%;
+  flex: none;
   object-fit: contain;
+  pointer-events: none;
+}
+.photo-print .film img:not(:last-child) {
+  object-fit: cover;
+}
+.photo-print .film img:last-child {
+  background: linear-gradient(#502e28, #191219);
+}
+[data-paused="false"] .film {
+  transition: transform 0.45s var(--ease);
+}
+.photo-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 12px 0;
+}
+.photo-nav button,
+.photo-close {
+  height: 44px;
+  width: 44px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.photo-nav button:hover,
+.photo-close:hover {
+  background: var(--alt);
+}
+.photo-nav span {
+  text-align: center;
+  font: 700 clamp(20px, 1.65vw, 24px) / 1.1 var(--display);
+}
+.photo-nav small {
+  display: block;
+  margin-top: 4px;
+}
+dialog.photo-dialog {
+  padding: 0 12px;
+  width: min(96vw, 1200px);
+  max-width: 96vw;
+  max-height: 96dvh;
+}
+.photo-dialog .photo-view {
+  height: min(72dvh, calc(95dvh - 145px));
+}
+.photo-close {
+  display: flex;
+  margin: 5px 0 5px auto;
+}
+@media (max-width: 899px) {
+  .photo-book {
+    max-width: 380px;
+  }
 }
 dialog button {
   padding: 8px;
