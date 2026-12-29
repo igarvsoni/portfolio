@@ -339,3 +339,39 @@ test("photo swipe, lightbox, keyboard and wraparound", async ({ page }) => {
     )
     .toBe(true);
 });
+
+test("each gallery frame matches its photo on mobile and desktop", async ({
+  page,
+}) => {
+  await open(page);
+  for (const [width, height] of [
+    [390, 844],
+    [820, 390],
+    [1366, 768],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await visit(page, "#photography");
+    for (const selector of [".photo-print", ".photo-dialog"]) {
+      const box = page.locator(selector);
+      if (selector === ".photo-dialog")
+        await page.locator(".photo-print .photo-view").click();
+      for (let i = 0; i < 3; i++) {
+        await expect
+          .poll(() =>
+            box.locator('img[aria-hidden="false"]').evaluate((img) => {
+              const frame = img.closest(".photo-view").getBoundingClientRect();
+              return img.naturalWidth
+                ? Math.abs(
+                    frame.width -
+                      (frame.height * img.naturalWidth) / img.naturalHeight,
+                  )
+                : Infinity;
+            }),
+          )
+          .toBeLessThan(1);
+        await box.getByLabel("Next photo").click();
+      }
+      if (selector === ".photo-dialog") await page.keyboard.press("Escape");
+    }
+  }
+});

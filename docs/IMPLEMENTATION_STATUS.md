@@ -32,3 +32,5 @@ The About section uses three optimized WebP files from the public Photography fo
 Lint, the Pages build and all nine browser tests passed. The gallery check covers a touch swipe, dialog swipe, arrow keys, Escape, focus restoration and wraparound. Reviewed at 390 and 1366 pixels.
 
 **Next checkpoint** · Check the public gallery after deployment. Keep résumé controls hidden until an approved PDF is available.
+
+Gallery alignment follow-up · The inline view and dialog now use the active photo’s own proportions. All ten checks passed, including frame dimensions at 390 × 844, 820 × 390 and 1366 × 768. Next, confirm the public gallery after deployment.

@@ -174,10 +174,13 @@ figcaption {
 .photo-book {
   min-width: 0;
   width: 100%;
-  max-width: 455px;
+  max-width: 560px;
   justify-self: center;
 }
 .photo-print {
+  /* Fit the full image within the column and cap the portrait height. */
+  width: min(100%, calc(520px * var(--photo-ratio) + 26px));
+  margin-inline: auto;
   padding: 12px 12px 0;
   background: var(--card);
   box-shadow: var(--shadow);
@@ -193,7 +196,7 @@ figcaption {
   background: #161219;
 }
 .photo-print .photo-view {
-  aspect-ratio: 4/5;
+  aspect-ratio: var(--photo-ratio);
   cursor: zoom-in;
 }
 .photo-view svg {
@@ -217,12 +220,6 @@ figcaption {
   flex: none;
   object-fit: contain;
   pointer-events: none;
-}
-.photo-print .film img:not(:last-child) {
-  object-fit: cover;
-}
-.photo-print .film img:last-child {
-  background: linear-gradient(#502e28, #191219);
 }
 [data-paused="false"] .film {
   transition: transform 0.45s var(--ease);
@@ -256,12 +253,17 @@ figcaption {
 }
 dialog.photo-dialog {
   padding: 0 12px;
-  width: min(96vw, 1200px);
+  --photo-width: calc(
+    max(120px, min(76dvh, 95dvh - 150px)) * var(--photo-ratio)
+  );
+  width: min(96vw, 1200px, max(270px, var(--photo-width) + 26px));
   max-width: 96vw;
   max-height: 96dvh;
 }
 .photo-dialog .photo-view {
-  height: min(72dvh, calc(95dvh - 145px));
+  max-width: var(--photo-width);
+  margin-inline: auto;
+  aspect-ratio: var(--photo-ratio);
 }
 .photo-close {
   display: flex;
@@ -269,7 +271,10 @@ dialog.photo-dialog {
 }
 @media (max-width: 899px) {
   .photo-book {
-    max-width: 380px;
+    max-width: 580px;
+  }
+  .photo-print {
+    width: min(100%, calc(450px * var(--photo-ratio) + 26px));
   }
 }
 dialog button {

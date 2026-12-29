@@ -83,6 +83,7 @@ export default function Gallery() {
     <section
       id="photography"
       className="photo-book"
+      style={{ "--photo-ratio": photo.width / photo.height }}
       aria-label="Photography by Garv Soni"
       aria-roledescription="carousel"
       onKeyDown={keys}
