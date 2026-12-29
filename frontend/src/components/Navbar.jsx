@@ -1,3 +1,4 @@
+import Sound from "./Sound";
 import { useState } from "react";
 
 export default function Navbar() {
@@ -16,6 +17,7 @@ export default function Navbar() {
         {["Education","Projects","Skills","Activity","Contact"].map(name =>
           <a key={name} href={"#"+name.toLowerCase()} onClick={()=>setOpen(false)}>{name}</a>)}
       </nav>
+      <Sound />
       <button className="mode" onClick={toggle} aria-label="Dark mode" aria-pressed={dark}>{dark ? "☼" : "☾"}</button>
       <button className="menu" aria-controls="links" aria-expanded={open} onClick={()=>setOpen(!open)}>{open ? "Close" : "Menu"}</button>
     </div>
