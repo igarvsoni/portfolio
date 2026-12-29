@@ -35,6 +35,8 @@ export default function About() {
           <p>
             Outside the editor, I’m usually taking photographs or playing
             badminton.
+            <br />
+            <a href={profile.photography}>View my photography on Google Drive ↗</a>
           </p>
           <div className="degree">
             <strong>{profile.college}</strong> · {profile.location}
