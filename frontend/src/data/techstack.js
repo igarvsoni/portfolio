@@ -1,16 +1,6 @@
-const techstack = [
-  { name: "Java", emoji: "☕", category: "Language" },
-  { name: "Spring Boot", emoji: "🌱", category: "Framework" },
-  { name: "Spring Security", emoji: "🔐", category: "Security" },
-  { name: "Hibernate/JPA", emoji: "🧩", category: "ORM" },
-  { name: "REST APIs", emoji: "🔌", category: "API Design" },
-  { name: "PostgreSQL", emoji: "🐘", category: "Database" },
-  { name: "MySQL", emoji: "🗄️", category: "Database" },
-  { name: "Docker", emoji: "📦", category: "DevOps" },
-  { name: "Maven", emoji: "🛠️", category: "Build Tool" },
-  { name: "Kafka", emoji: "📨", category: "Messaging" },
-  { name: "Redis", emoji: "⚡", category: "Caching" },
-  { name: "AWS", emoji: "☁️", category: "Cloud" },
+export default [
+  ["Backend", "Java, Spring Boot, REST APIs, Flask, OAuth 2.0", "InboxPilot"],
+  ["Web development", "JavaScript, React, Vite, Material UI, HTML, CSS, Canvas", "ascii-camera"],
+  ["Scientific computing", "Python, NumPy, SciPy, NiBabel, PyTorch, MONAI", "NeuroSlice-MRI"],
+  ["Development tools", "Git, GitHub, Maven, Gradle, GitHub Actions", "ticketBooking"],
 ];
-
-export default techstack;
