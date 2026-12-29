@@ -4,7 +4,7 @@ export const profile = {
   github: "https://github.com/igarvsoni",
   linkedin: "https://www.linkedin.com/in/igarvsoni/",
   photography:
-    "https://drive.google.com/file/d/1meyaUbgPKdbc9DuGYFEE9SXmDUApQUl3/view?usp=sharing",
+    "https://drive.google.com/drive/folders/1bRK71oTd9dA878709d2gePIWPptWeNpo",
   degree: "B.Tech in Computer Science and Engineering with AI",
   college: "IIIT Bhopal",
   graduation: 2029,
